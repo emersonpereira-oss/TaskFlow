@@ -1,11 +1,9 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+// Configurações do Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyB9Nz94V96zC6uYmPPRbSq6pMfSU_IXquE",
   authDomain: "trabalho-marcio-e4b14.firebaseapp.com",
@@ -16,6 +14,25 @@ const firebaseConfig = {
   measurementId: "G-JPS6M16FYW"
 };
 
-// Initialize Firebase
+// Inicialização do Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+
+// Autenticação
+export const auth = getAuth(app);
+
+// Disponibilizar autenticação para outros arquivos
+export function getFirebaseAuth() {
+  return auth;
+}
+
+// Verificar se o Firebase está configurado
+export function isFirebaseConfigured() {
+  return Boolean(
+    firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId
+  );
+}
+
+// Banco de dados
+export const db = getFirestore(app);
